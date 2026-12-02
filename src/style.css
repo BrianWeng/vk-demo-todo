@@ -63,3 +63,17 @@ body {
   padding: 4px 10px;
 }
 .delete:hover { color: #dc2626; }
+
+.clear-completed {
+  display: block;
+  margin: 16px 0 0 auto;
+  padding: 8px 14px;
+  font-size: 14px;
+  border: 1px solid #d0d0cc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #555555;
+  cursor: pointer;
+}
+.clear-completed:hover { border-color: #999999; color: #1a1a1a; }
+.clear-completed[hidden] { display: none; }
