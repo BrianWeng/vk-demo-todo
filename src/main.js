@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'vk-demo-tasks';
+const THEME_KEY = 'vk-demo-theme';
 
 const defaultTasks = [
   { id: 1, text: 'Read the Vibe Kanban docs', done: true },
@@ -22,6 +23,31 @@ const list = document.getElementById('list');
 const count = document.getElementById('count');
 const form = document.getElementById('add-form');
 const input = document.getElementById('new-task');
+const themeToggle = document.getElementById('theme-toggle');
+
+function currentTheme() {
+  const explicit = document.documentElement.dataset.theme;
+  if (explicit === 'dark' || explicit === 'light') return explicit;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.textContent = theme === 'dark' ? '☀' : '☾';
+  themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+applyTheme(currentTheme());
+
+themeToggle.addEventListener('click', () => {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch {
+    /* storage unavailable: theme persists for session only */
+  }
+});
 
 function save() {
   try {

@@ -5,12 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tasks</title>
     <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      try {
+        const saved = localStorage.getItem('vk-demo-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <main class="app">
       <header class="header">
         <h1>Tasks</h1>
-        <p class="count" id="count"></p>
+        <div class="header-right">
+          <p class="count" id="count"></p>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode"></button>
+        </div>
       </header>
 
       <form class="add" id="add-form">
