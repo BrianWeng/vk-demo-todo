@@ -22,6 +22,9 @@ const list = document.getElementById('list');
 const count = document.getElementById('count');
 const form = document.getElementById('add-form');
 const input = document.getElementById('new-task');
+const search = document.getElementById('search');
+
+let query = '';
 
 function save() {
   try {
@@ -33,7 +36,9 @@ function save() {
 
 function render() {
   list.innerHTML = '';
-  for (const task of tasks) {
+  const q = query.trim().toLowerCase();
+  const visible = q ? tasks.filter((t) => t.text.toLowerCase().includes(q)) : tasks;
+  for (const task of visible) {
     const li = document.createElement('li');
     li.className = task.done ? 'item done' : 'item';
 
@@ -68,6 +73,11 @@ function render() {
   const left = tasks.filter((t) => !t.done).length;
   count.textContent = `${left} of ${tasks.length} left`;
 }
+
+search.addEventListener('input', () => {
+  query = search.value;
+  render();
+});
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
