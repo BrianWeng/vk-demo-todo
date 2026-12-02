@@ -53,6 +53,7 @@ body {
   display: flex;
   justify-content: center;
   padding: 48px 16px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .app {
