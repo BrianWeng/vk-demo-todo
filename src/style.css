@@ -111,3 +111,16 @@ body {
   padding: 4px 10px;
 }
 .delete:hover { color: var(--danger); }
+
+.clear-completed {
+  display: block;
+  margin: 16px auto 0;
+  padding: 8px 14px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.clear-completed:hover { color: var(--text); border-color: var(--done); }
