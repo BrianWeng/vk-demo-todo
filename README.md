@@ -4,7 +4,7 @@ A small to-do app used to demonstrate **[Vibe Kanban](https://github.com/BloopAI
 
 This repo goes with our in-class tech presentation on Vibe Kanban.
 
-- **Demo video:** [link to video]
+- **Demo video:** https://mediaspace.umn.edu/media/t/1_honiapab
 - **Team:** Raghav Mundada · Krivan Semlani · Brian Po-Wen Weng
 - **Course:** CSCI 4821, Fall 2026
 
