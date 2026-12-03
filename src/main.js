@@ -25,6 +25,9 @@ const form = document.getElementById('add-form');
 const input = document.getElementById('new-task');
 const themeToggle = document.getElementById('theme-toggle');
 const clearCompleted = document.getElementById('clear-completed');
+const search = document.getElementById('search');
+
+let query = '';
 
 function currentTheme() {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -61,7 +64,9 @@ function save() {
 
 function render() {
   list.innerHTML = '';
-  for (const task of tasks) {
+  const q = query.toLowerCase();
+  const visible = q ? tasks.filter((t) => t.text.toLowerCase().includes(q)) : tasks;
+  for (const task of visible) {
     const li = document.createElement('li');
     li.className = task.done ? 'item done' : 'item';
 
@@ -101,6 +106,11 @@ function render() {
 clearCompleted.addEventListener('click', () => {
   tasks = tasks.filter((t) => !t.done);
   save();
+  render();
+});
+
+search.addEventListener('input', () => {
+  query = search.value;
   render();
 });
 
