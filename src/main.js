@@ -24,6 +24,7 @@ const count = document.getElementById('count');
 const form = document.getElementById('add-form');
 const input = document.getElementById('new-task');
 const themeToggle = document.getElementById('theme-toggle');
+const clearCompleted = document.getElementById('clear-completed');
 
 function currentTheme() {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -94,7 +95,14 @@ function render() {
 
   const left = tasks.filter((t) => !t.done).length;
   count.textContent = `${left} of ${tasks.length} left`;
+  clearCompleted.hidden = left === tasks.length;
 }
+
+clearCompleted.addEventListener('click', () => {
+  tasks = tasks.filter((t) => !t.done);
+  save();
+  render();
+});
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
